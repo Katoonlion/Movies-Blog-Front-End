@@ -5,7 +5,8 @@ import NavBar from '../../components/NavBar';
 import UserContext from '../../contexts/UserContext';
 import './AuthForm.css';
 
-const SignUp = ({ setUser }) => {
+const SignUp = () => {
+    const { setUser } = useContext(UserContext);
     const navigate = useNavigate();
     const [message, setMessage] = useState('');
 
@@ -58,6 +59,15 @@ const SignUp = ({ setUser }) => {
                     name="username"
                     placeholder="Username"
                     value={username}
+                    onChange={handleChange}
+                    className="auth-input"
+                />
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    value={email}
                     onChange={handleChange}
                     className="auth-input"
                 />
